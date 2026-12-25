@@ -33,7 +33,7 @@ const markdown = (text) => markdownToHtml(text ?? '', { features: { smartPunctua
         <AppointmentCta />
 
         <div class="col-span-12 md:col-span-6 space-y-4 scroll-mt-32 md:scroll-mt-52" id="presentation">
-            <Image src={global.portrait} height={640} class="w-2/5 md:h-80 md:w-auto max-w-full object-cover rounded-xl" />
+            <Image src={global.portrait} height={576} class="h-32 lg:h-40 xl:h-48 w-auto object-contain rounded-xl" />
             <h2 class="text-h2 text-calypso-800">Psychologue clinicienne</h2>
             <Fragment set:html={markdown(global.selfDescription)} />
         </div>
@@ -41,6 +41,7 @@ const markdown = (text) => markdownToHtml(text ?? '', { features: { smartPunctua
         <div class="col-span-12 md:col-span-6 space-y-4">
             {cabinet.images?.length > 0 && <Gallery images={cabinet.images} alt={`Cabinet à ${cabinet.city}`} />}
             <h2 class="text-h2 text-calypso-800">Cabinet à {cabinet.city}</h2>
+            {cabinet.notice && <p class="rounded-xl bg-calypso-100 p-4 font-medium text-calypso-900">{cabinet.notice}</p>}
             <Fragment set:html={markdown(cabinet.officeDescription)} />
         </div>
 
@@ -62,10 +63,12 @@ const markdown = (text) => markdownToHtml(text ?? '', { features: { smartPunctua
             <Cards collection="consultations" />
         </div>
 
-        <div class="col-span-12 flex flex-col items-center">
-            <h2 class="text-h2 text-calypso-800">Ateliers</h2>
-            <Cards collection="ateliers" />
-        </div>
+        {!cabinet.hideAteliers && (
+            <div class="col-span-12 flex flex-col items-center">
+                <h2 class="text-h2 text-calypso-800">Ateliers</h2>
+                <Cards collection="ateliers" />
+            </div>
+        )}
 
         <AppointmentCta />
 
@@ -86,8 +89,10 @@ const markdown = (text) => markdownToHtml(text ?? '', { features: { smartPunctua
             <h3 class="text-h3 mt-4 text-calypso-800">Email</h3>
             <p class="mt-2">{contact.email}</p>
 
-            <h3 class="text-h3 mt-4 text-calypso-800">Adresse</h3>
-            <p class="mt-2">{cabinet.address}</p>
+            {cabinet.address && (
+                <h3 class="text-h3 mt-4 text-calypso-800">Adresse</h3>
+                <p class="mt-2">{cabinet.address}</p>
+            )}
         </div>
 
         <AppointmentCta />

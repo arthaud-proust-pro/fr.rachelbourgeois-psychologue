@@ -2387,11 +2387,6 @@ svgo@^4.1.0:
     picocolors "^1.1.1"
     sax "1.6.1"
 
-swiper@^14.5.0:
-  version "14.5.0"
-  resolved "https://registry.yarnpkg.com/swiper/-/swiper-14.5.0.tgz#37c3e82d8a9719687f488620ff2efe5c2c0bf4b0"
-  integrity sha512-d4fR/Dj27KfLksSpz9/Ji2PdZJZZPTLBP83vZGHfJEDuWBt8EPXMpy9aM7KEEE+oSWR7T2i7lfrgJMdaox8WSg==
-
 tailwindcss@^3.4:
   version "3.4.10"
   resolved "https://registry.yarnpkg.com/tailwindcss/-/tailwindcss-3.4.10.tgz#70442d9aeb78758d1f911af29af8255ecdb8ffef"

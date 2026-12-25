@@ -15,10 +15,7 @@ const link = large && {
     href: large.src,
     'data-pswp-width': large.attributes.width,
     'data-pswp-height': large.attributes.height,
-    'data-cropped': 'true',
-    // Sinon le navigateur déplace le lien au lieu de faire glisser le carrousel
-    draggable: 'false',
-    class: 'block w-fit max-w-full cursor-zoom-in focus-visible:-outline-offset-4',
+    class: 'block cursor-zoom-in',
 };
 ---
 {image && (
@@ -29,7 +26,6 @@ const link = large && {
             alt={alt}
             role={alt ? undefined : 'presentation'}
             class={className}
-            draggable={large ? 'false' : undefined}
         />
     </Wrapper>
 )}

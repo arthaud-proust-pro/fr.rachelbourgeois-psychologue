@@ -1,54 +1,17 @@
 ---
 import 'photoswipe/style.css';
-import 'swiper/css';
-import 'swiper/css/navigation';
 import Image from './Image.astro';
 
 const { images, alt } = Astro.props;
-const imageClass = 'h-64 md:h-80 w-auto max-w-full object-cover rounded-xl';
-const buttonClass = '!text-calypso-800 bg-white rounded-full p-3 shadow';
 ---
-{images.length === 1 && (
-    <div data-gallery>
-        <Image src={images[0]} height={640} alt={alt} class={imageClass} zoom />
-    </div>
-)}
-
-{images.length > 1 && (
-    <div class="swiper" data-gallery>
-        <div class="swiper-wrapper">
-            {images.map((src) => (
-                <div class="swiper-slide !w-auto max-w-full">
-                    <Image src={src} height={640} alt={alt} class={imageClass} zoom />
-                </div>
-            ))}
-        </div>
-        <button type="button" class:list={['swiper-button-prev', buttonClass]}></button>
-        <button type="button" class:list={['swiper-button-next', buttonClass]}></button>
-    </div>
-)}
+<div class="flex flex-wrap gap-4" data-gallery>
+    {images.map((src) => (
+        <Image src={src} height={576} alt={alt} class="h-32 lg:h-40 xl:h-48 w-auto object-contain rounded-xl" zoom />
+    ))}
+</div>
 
 <script>
     import PhotoSwipeLightbox from 'photoswipe/lightbox';
-    import Swiper from 'swiper';
-    import { A11y, Navigation } from 'swiper/modules';
-
-    document.querySelectorAll('.swiper').forEach((gallery) => new Swiper(gallery, {
-        modules: [A11y, Navigation],
-        slidesPerView: 'auto',
-        spaceBetween: 16,
-        navigation: {
-            prevEl: gallery.querySelector('.swiper-button-prev'),
-            nextEl: gallery.querySelector('.swiper-button-next'),
-        },
-        a11y: {
-            prevSlideMessage: 'Photo précédente',
-            nextSlideMessage: 'Photo suivante',
-            firstSlideMessage: 'Première photo',
-            lastSlideMessage: 'Dernière photo',
-            slideLabelMessage: 'Photo {{index}} sur {{slidesLength}}',
-        },
-    }));
 
     new PhotoSwipeLightbox({
         gallery: '[data-gallery]',

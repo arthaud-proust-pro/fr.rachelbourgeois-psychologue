@@ -97,10 +97,20 @@ collections:
         required: true
       - label: Adresse
         name: address
-        required: true
+        required: false
+      - label: Masquer les ateliers
+        name: hideAteliers
+        required: false
+        widget: boolean
+        hint: Retire la section Ateliers de la page de ce cabinet
+      - label: Information importante
+        name: notice
+        widget: text
+        required: false
+        hint: Affichée dans un encadré, sous le titre du cabinet
       - label: Description du cabinet
         name: officeDescription
-        required: true
+        required: false
         widget: markdown
         minimal: true
         buttons: [bold, link]
@@ -109,7 +119,7 @@ collections:
       - label: Photos du cabinet
         label_singular: Photo
         name: images
-        hint: Affichées en grand au-dessus de la description du cabinet, dans un carrousel s'il y en a plusieurs
+        hint: Affichées au-dessus de la description du cabinet, s'ouvrent en grand au clic
         collapsed: false
         required: false
         widget: list
