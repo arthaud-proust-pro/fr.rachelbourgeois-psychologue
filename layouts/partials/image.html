@@ -2,7 +2,12 @@
 {{ $opt := .opt }}
 {{ with resources.Get $img }}
     {{ if $opt.size }}
-        {{ $resized := .Resize $opt.size }}
+        {{/* Resize supprime l'EXIF sans tourner les pixels : on applique donc l'orientation ici (angles anti-horaires). */}}
+        {{ $rotation := "" }}
+        {{ with .Exif }}
+            {{ $rotation = index (dict "3" "r180" "6" "r270" "8" "r90") (string .Tags.Orientation) }}
+        {{ end }}
+        {{ $resized := .Resize (trim (printf "%s %s" $opt.size (default "" $rotation)) " ") }}
 
         <img
             src="{{ $resized.Permalink }}"
