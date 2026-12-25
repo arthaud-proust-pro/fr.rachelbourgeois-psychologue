@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import { markdownToHtml } from 'satteri';
 import AppointmentCta from '../components/AppointmentCta.astro';
 import Cards from '../components/Cards.astro';
+import Gallery from '../components/Gallery.astro';
 import Image from '../components/Image.astro';
 import { cabinetPath, getPublished } from '../content.js';
 import Base from '../layouts/Base.astro';
@@ -32,14 +33,14 @@ const markdown = (text) => markdownToHtml(text ?? '', { features: { smartPunctua
         <AppointmentCta />
 
         <div class="col-span-12 md:col-span-6 space-y-4 scroll-mt-32 md:scroll-mt-52" id="presentation">
-            <Image src="/images/rachel-bourgeois.png" width={400} />
-            <h2 class="text-h2 text-calypso-800 md:!mt-0">Psychologue clinicienne</h2>
+            <Image src={global.portrait} height={640} class="w-2/5 md:h-80 md:w-auto max-w-full object-cover rounded-xl" />
+            <h2 class="text-h2 text-calypso-800">Psychologue clinicienne</h2>
             <Fragment set:html={markdown(global.selfDescription)} />
         </div>
 
         <div class="col-span-12 md:col-span-6 space-y-4">
-            <Image src={cabinet.image} width={500} />
-            <h2 class="text-h2 text-calypso-800 md:!mt-0">Cabinet à {cabinet.city}</h2>
+            {cabinet.images?.length > 0 && <Gallery images={cabinet.images} alt={`Cabinet à ${cabinet.city}`} />}
+            <h2 class="text-h2 text-calypso-800">Cabinet à {cabinet.city}</h2>
             <Fragment set:html={markdown(cabinet.officeDescription)} />
         </div>
 

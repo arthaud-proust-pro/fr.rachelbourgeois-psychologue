@@ -17,7 +17,9 @@ officeDescription: >-
 
 
   Attention:  Je ne prends actuellement pas de nouveaux patients dans ce cabinet.
-image: /images/bordeaux-1.jpg
+images:
+  - images/bordeaux-1.jpg
+  - images/bordeaux-2.jpg
 opening:
   - title: Consultations
     content: Vendredi
