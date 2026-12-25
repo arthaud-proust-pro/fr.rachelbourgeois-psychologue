@@ -1,0 +1,52 @@
+---
+import { getEntry } from 'astro:content';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Seo from '../components/Seo.astro';
+import stylesUrl from '../styles/styles.css?url';
+
+const { title, description = '', address = null, robots = 'all' } = Astro.props;
+const { data: contact } = await getEntry('data', 'contact');
+const fullTitle = `${title} - ${contact.name}`;
+---
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head prefix="og: http://ogp.me/ns#">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script is:inline defer src="/js/main.js"></script>
+    <script is:inline defer src="https://unpkg.com/alpinejs@3.10.5/dist/cdn.min.js"></script>
+
+    <link rel="preload" href={stylesUrl} as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href={stylesUrl}></noscript>
+
+    <meta name="robots" content={robots}>
+
+    <Seo siteName={contact.name} address={address} />
+
+    <title>{fullTitle}</title>
+    <meta name="twitter:title" content={fullTitle} />
+    <meta property="og:title" content={fullTitle} />
+    <meta name="apple-mobile-web-app-title" content={fullTitle} />
+
+    <meta name="description" content={description} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:description" content={description} />
+
+    <style is:inline>
+        /* https://alpinejs.dev/directives/cloak */
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-100 text-body">
+    <Nav />
+
+    <div class="min-h-screen pb-12 overflow-x-hidden">
+        <slot />
+    </div>
+
+    <Footer />
+</body>
+</html>

@@ -1,10 +1,5 @@
 module.exports = {
-  content: [
-    "./themes/**/layouts/**/*.html",
-    "./content/**/layouts/**/*.html",
-    "./layouts/**/*.html",
-    "./content/**/*.html"
-  ],
+  content: ["./src/**/*.astro"],
   theme: {
     extend: {
       colors: {

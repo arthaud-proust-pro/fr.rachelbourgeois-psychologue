@@ -1,0 +1,46 @@
+---
+const { siteName, address } = Astro.props;
+// Astro expose "/404/" alors que le fichier publié est /404.html.
+const path = Astro.url.pathname.replace(/^\/404\/?$/, '/404.html');
+const pageUrl = new URL(path, Astro.site).href;
+const siteUrl = Astro.site.origin;
+const touchIconSizes = ['57x57', '72x72', '76x76', '114x114', '120x120', '144x144', '152x152', '180x180'];
+
+const organization = JSON.stringify({
+    '@context': 'http://schema.org',
+    '@type': 'Organization',
+    address,
+    name: siteName,
+    url: pageUrl,
+}).replaceAll('<', '\\u003c');
+---
+<meta name="language" content="fr">
+<meta http-equiv="content-language" content="fr" />
+
+<script is:inline type="application/ld+json" set:html={organization}></script>
+
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="#176c83">
+
+<!-- Apple meta -->
+<link rel="apple-touch-icon" href={`${siteUrl}/sprites/apple-touch-icon.png`} />
+{touchIconSizes.map((size) => (
+    <link rel="apple-touch-icon" sizes={size} href={`${siteUrl}/sprites/apple-touch-icon-${size}.png`} />
+))}
+
+<link rel="shortcut icon" href={`${siteUrl}/sprites/favicon.ico`}>
+
+<!-- page url -->
+<link rel="canonical" href={pageUrl} />
+<meta property="og:url" content={pageUrl} />
+
+<!-- site url -->
+<meta name="url" content={siteUrl}>
+<meta name="identifier-URL" content={siteUrl}>
+
+<meta name="subject" content="psychology">
+<meta name="theme-color" content="#176c83">
+<meta property="og:type" content="website" />
+
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="fr" />

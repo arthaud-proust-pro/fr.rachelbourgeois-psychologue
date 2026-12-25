@@ -1,0 +1,109 @@
+---
+import { getEntry } from 'astro:content';
+import { markdownToHtml } from 'satteri';
+import AppointmentCta from '../components/AppointmentCta.astro';
+import Cards from '../components/Cards.astro';
+import Image from '../components/Image.astro';
+import { cabinetPath, getPublished } from '../content.js';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+    return (await getPublished('cabinets')).map((cabinet) => ({
+        params: { path: cabinetPath(cabinet).replace(/^\/|\/$/g, '') || undefined },
+        props: { cabinet: cabinet.data },
+    }));
+}
+
+const { cabinet } = Astro.props;
+const { data: contact } = await getEntry('data', 'contact');
+const { data: global } = await getEntry('data', 'global');
+const markdown = (text) => markdownToHtml(text ?? '', { features: { smartPunctuation: true } }).html;
+---
+<Base title={cabinet.title} description={cabinet.description} address={cabinet.address}>
+<main>
+    <div class="bg-calypso-700 text-white">
+        <header class="container pt-32 pb-16">
+            <h1 class="text-h1">{cabinet.title}</h1>
+            <p class="text-h3 mt-4 text-calypso-50">Rachel Bourgeois</p>
+        </header>
+    </div>
+
+    <div class="container grid-body gap-y-28 py-20 md:gap-y-40 md:py-32">
+        <AppointmentCta />
+
+        <div class="col-span-12 md:col-span-6 space-y-4 scroll-mt-32 md:scroll-mt-52" id="presentation">
+            <Image src="/images/rachel-bourgeois.png" width={400} />
+            <h2 class="text-h2 text-calypso-800 md:!mt-0">Psychologue clinicienne</h2>
+            <Fragment set:html={markdown(global.selfDescription)} />
+        </div>
+
+        <div class="col-span-12 md:col-span-6 space-y-4">
+            <Image src={cabinet.image} width={500} />
+            <h2 class="text-h2 text-calypso-800 md:!mt-0">Cabinet à {cabinet.city}</h2>
+            <Fragment set:html={markdown(cabinet.officeDescription)} />
+        </div>
+
+        <div class="col-span-12">
+            <h2 class="text-h2 text-calypso-800">Diplômes, formation et expérience</h2>
+
+            <div class="md:columns-2 mt-8 space-y-4 md:gap-12 xl:gap-20">
+                {global.experiences?.map(({ title, period }) => (
+                    <div class="break-inside-avoid-column">
+                        <h3>{title}</h3>
+                        <p class="text-label">{period}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        <div class="col-span-12 flex flex-col items-center scroll-mt-32 md:scroll-mt-52" id="consultations">
+            <h2 class="text-h2 text-calypso-800">Consultations</h2>
+            <Cards collection="consultations" />
+        </div>
+
+        <div class="col-span-12 flex flex-col items-center">
+            <h2 class="text-h2 text-calypso-800">Ateliers</h2>
+            <Cards collection="ateliers" />
+        </div>
+
+        <AppointmentCta />
+
+        <div class="col-span-12 md:col-span-6 flex flex-col items-start relative overflow-visible">
+            <h2 class="text-h2 text-calypso-800">Horaires</h2>
+            {cabinet.opening?.map(({ title, content }) => (
+                <h3 class="text-h3 mt-4 text-calypso-800">{title}</h3>
+                <p class="mt-2">{content}</p>
+            ))}
+        </div>
+
+        <div class="col-span-12 md:col-span-6 flex flex-col items-start scroll-mt-32 md:scroll-mt-52" id="contact">
+            <h2 class="text-h2 text-calypso-800">Contact</h2>
+
+            <h3 class="text-h3 mt-4 text-calypso-800">Téléphone</h3>
+            <p class="mt-2">{contact.phone}</p>
+
+            <h3 class="text-h3 mt-4 text-calypso-800">Email</h3>
+            <p class="mt-2">{contact.email}</p>
+
+            <h3 class="text-h3 mt-4 text-calypso-800">Adresse</h3>
+            <p class="mt-2">{cabinet.address}</p>
+        </div>
+
+        <AppointmentCta />
+
+        <div class="col-span-12 flex flex-col items-center scroll-mt-32 md:scroll-mt-52" id="tarifs">
+            <h2 class="text-h2 text-calypso-800">Tarifs</h2>
+
+            <div class="mt-8 md:columns-2 xl:columns-3 2xl:columns-4 gap-4 space-y-4 w-full h-auto">
+                {cabinet.prices?.map(({ title, content, price }) => (
+                    <article class="card">
+                        <h3 class="text-h3 text-calypso-800">{title}</h3>
+                        <p>{content}</p>
+                        <p>{price}</p>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </div>
+</main>
+</Base>
