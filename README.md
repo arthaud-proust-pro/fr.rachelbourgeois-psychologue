@@ -19,4 +19,4 @@ yarn install
 Ces dossiers sont modifiés par DecapCMS (`public/admin/config.yml`) :
 - `content/` : cabinets, consultations et ateliers
 - `data/` : contact, prise de rendez-vous et informations globales
-- `assets/images/` : images, enregistrées dans les contenus sous la forme `/images/xxx.jpg`
+- `assets/images/` : images, enregistrées dans les contenus sous la forme `images/xxx.jpg`

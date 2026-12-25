@@ -1,19 +1,31 @@
 ---
 import { getImage } from 'astro:assets';
 
-// src: chemin enregistré par DecapCMS, "/images/xxx.jpg" pour assets/images/xxx.jpg
-const { src, width } = Astro.props;
+// src: chemin enregistré par DecapCMS, "images/xxx.jpg" pour assets/images/xxx.jpg
+// zoom: entoure l'image d'un lien vers sa grande version, au format attendu par PhotoSwipe
+const { src, height, alt = '', class: className, zoom = false } = Astro.props;
 const images = import.meta.glob('/assets/images/*', { import: 'default' });
-const load = images[`/assets${src}`];
+const load = images[`/assets/${src}`];
 const original = load && await load();
-const image = original && await getImage({ src: original, width, format: original.format });
+const resize = (height) => getImage({ src: original, height, format: original.format });
+const image = original && await resize(height);
+const large = original && zoom && await resize(Math.min(original.height, 1400));
+const Wrapper = large ? 'a' : Fragment;
+const link = large && {
+    href: large.src,
+    'data-pswp-width': large.attributes.width,
+    'data-pswp-height': large.attributes.height,
+    class: 'block cursor-zoom-in',
+};
 ---
 {image && (
-    <img
-        src={image.src}
-        {...image.attributes}
-        alt=""
-        role="presentation"
-        class="w-2/5 md:float-left md:w-1/3 mr-4 rounded-xl"
-    />
+    <Wrapper {...link}>
+        <img
+            src={image.src}
+            {...image.attributes}
+            alt={alt}
+            role={alt ? undefined : 'presentation'}
+            class={className}
+        />
+    </Wrapper>
 )}

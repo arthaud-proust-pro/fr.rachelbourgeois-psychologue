@@ -1,0 +1,26 @@
+---
+import 'photoswipe/style.css';
+import Image from './Image.astro';
+
+const { images, alt } = Astro.props;
+---
+<div class="flex flex-wrap gap-4" data-gallery>
+    {images.map((src) => (
+        <Image src={src} height={576} alt={alt} class="h-32 lg:h-40 xl:h-48 w-auto object-contain rounded-xl" zoom />
+    ))}
+</div>
+
+<script>
+    import PhotoSwipeLightbox from 'photoswipe/lightbox';
+
+    new PhotoSwipeLightbox({
+        gallery: '[data-gallery]',
+        children: 'a',
+        pswpModule: () => import('photoswipe'),
+        closeTitle: 'Fermer',
+        zoomTitle: 'Zoomer',
+        arrowPrevTitle: 'Photo précédente',
+        arrowNextTitle: 'Photo suivante',
+        errorMsg: "La photo n'a pas pu être chargée",
+    }).init();
+</script>

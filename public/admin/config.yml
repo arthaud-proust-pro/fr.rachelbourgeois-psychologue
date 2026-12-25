@@ -3,8 +3,8 @@ backend:
   branch: main
 local_backend:
   allowed_hosts: ['192.168.1.14', '192.168.198.233']
-media_folder: '/assets/images'
-public_folder: '/images'
+media_folder: 'assets/images'
+public_folder: 'images'
 locale: fr
 slug:
   encoding: ascii
@@ -37,6 +37,10 @@ collections:
         editor: { preview: false }
         file: "data/global.yml"
         fields:
+          - label: Votre photo
+            name: portrait
+            widget: image
+            required: false
           - label: Description de vos services
             name: selfDescription
             required: true
@@ -93,19 +97,36 @@ collections:
         required: true
       - label: Adresse
         name: address
-        required: true
+        required: false
+      - label: Masquer les ateliers
+        name: hideAteliers
+        required: false
+        widget: boolean
+        hint: Retire la section Ateliers de la page de ce cabinet
+      - label: Information importante
+        name: notice
+        widget: text
+        required: false
+        hint: Affichée dans un encadré, sous le titre du cabinet
       - label: Description du cabinet
         name: officeDescription
-        required: true
+        required: false
         widget: markdown
         minimal: true
         buttons: [bold, link]
         editor_components: []
         modes: [rich_text]
-      - label: Image du cabinet
-        name: image
-        widget: image
+      - label: Photos du cabinet
+        label_singular: Photo
+        name: images
+        hint: Affichées au-dessus de la description du cabinet, s'ouvrent en grand au clic
+        collapsed: false
         required: false
+        widget: list
+        field:
+          label: Photo
+          name: image
+          widget: image
       - label: Horaires
         label_singular: Horaire
         name: opening
