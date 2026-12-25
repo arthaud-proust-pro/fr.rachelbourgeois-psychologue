@@ -1,0 +1,19 @@
+---
+import { getImage } from 'astro:assets';
+
+// src: chemin enregistré par DecapCMS, "/images/xxx.jpg" pour assets/images/xxx.jpg
+const { src, width } = Astro.props;
+const images = import.meta.glob('/assets/images/*', { import: 'default' });
+const load = images[`/assets${src}`];
+const original = load && await load();
+const image = original && await getImage({ src: original, width, format: original.format });
+---
+{image && (
+    <img
+        src={image.src}
+        {...image.attributes}
+        alt=""
+        role="presentation"
+        class="w-2/5 md:float-left md:w-1/3 mr-4 rounded-xl"
+    />
+)}

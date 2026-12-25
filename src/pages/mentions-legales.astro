@@ -1,9 +1,7 @@
-{{ define "seoRobots" }}
-    <meta name="robots" content="noindex">
-{{ end }}
-
-{{ define "main" }}
-
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Mentions légales" robots="noindex">
 <div class="container grid-body flex flex-col gap-4">
     <nav class="mt-12">
         <a class="link" href="/">Retour à l'accueil</a>
@@ -28,5 +26,4 @@
     <p>support@netlify.com</p>
 
 </div>
-
-{{ end }}
+</Base>
