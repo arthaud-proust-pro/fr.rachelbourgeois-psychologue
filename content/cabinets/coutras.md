@@ -14,7 +14,7 @@ officeDescription: >-
 
 
   Il y a un parking et un accès pour les personnes à mobilité réduite.
-image: /images/1000008426.jpg
+image: /images/1000007401.jpg
 opening:
   - title: Consultations
     content: Le mardi, mercredi et jeudi
